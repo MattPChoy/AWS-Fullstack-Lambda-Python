@@ -6,7 +6,8 @@
       "Bash(cdk bootstrap)",
       "Bash(npm run build:*)",
       "Bash(ls:*)",
-      "Bash(npm run cdk:*)"
+      "Bash(npm run cdk:*)",
+      "WebSearch"
     ]
   }
 }

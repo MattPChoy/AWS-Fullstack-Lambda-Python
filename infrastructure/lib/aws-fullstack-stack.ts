@@ -81,9 +81,17 @@ export class AwsFullstackStack extends cdk.Stack {
       },
     });
 
+    // Create runtime config with API endpoint
+    const runtimeConfig = {
+      apiEndpoint: api.url,
+    };
+
     // Deploy frontend to S3
     new s3deploy.BucketDeployment(this, 'DeployWebsite', {
-      sources: [s3deploy.Source.asset(path.join(__dirname, '../../frontend/dist'))],
+      sources: [
+        s3deploy.Source.asset(path.join(__dirname, '../../frontend/dist')),
+        s3deploy.Source.jsonData('config.json', runtimeConfig),
+      ],
       destinationBucket: websiteBucket,
       distribution,
       distributionPaths: ['/*'],
